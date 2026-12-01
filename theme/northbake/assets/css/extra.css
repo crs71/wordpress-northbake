@@ -1,0 +1,45 @@
+/* Northbake — detaliile care nu încap în theme.json. */
+
+/* headerul rămâne sus la scroll, cu fundal ușor transparent */
+.nb-header { position: sticky; top: 0; z-index: 50; background: rgba(248, 243, 234, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--wp--preset--color--oat); }
+.admin-bar .nb-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .nb-header { top: 46px; } }
+
+/* bandeau „concept” deasupra headerului */
+.nb-concept { margin: 0; text-align: center; }
+
+/* carduri: colțuri rotunjite, umbră și o mică ridicare la hover */
+.nb-card { border-radius: var(--wp--custom--radius); box-shadow: var(--wp--custom--shadow); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; height: 100%; }
+.nb-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(28, 34, 40, .14); }
+.nb-card img { display: block; width: 100%; height: auto; }
+/* WordPress pune automat spațiu în jurul oricărui grup cu fundal; la carduri, imaginea trebuie să atingă marginea de sus */
+.wp-block-group.nb-card { padding-top: 0; }
+
+/* în footerul albastru, linkurile sunt crem (roșul de pe fundal deschis n-ar avea contrast aici) */
+footer.has-fjord-background-color a { color: var(--wp--preset--color--cream); }
+footer.has-fjord-background-color a:hover { color: var(--wp--preset--color--crust); }
+.nb-art { border-radius: var(--wp--custom--radius); overflow: hidden; }
+.nb-art img { display: block; width: 100%; height: auto; }
+
+/* eticheta mică deasupra titlurilor */
+.nb-eyebrow { letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+
+/* prețurile din meniu: numele la stânga, prețul la dreapta, cu linie punctată între ele */
+.nb-menu-row { display: flex; align-items: baseline; gap: .75rem; }
+.nb-menu-row .nb-dots { flex: 1; border-bottom: 2px dotted var(--wp--preset--color--crust); transform: translateY(-.3em); opacity: .6; }
+.nb-menu-row .nb-price { font-family: var(--wp--preset--font-family--display); color: var(--wp--preset--color--lingon); white-space: nowrap; }
+
+/* lista de articole: imaginea reprezentativă cu colțuri rotunjite */
+.wp-block-post-featured-image img { border-radius: var(--wp--custom--radius); }
+
+/* formularul demo de pe pagina Visit */
+.nb-form label { display: block; font-weight: 700; margin: 0 0 .35rem; }
+.nb-form input, .nb-form textarea { width: 100%; box-sizing: border-box; padding: .8rem 1rem; border: 1.5px solid #B9A88E; border-radius: 12px; font: inherit; background: #fff; margin-bottom: 1rem; }
+.nb-form input:focus, .nb-form textarea:focus { outline: 3px solid var(--wp--preset--color--fjord); outline-offset: 2px; }
+.nb-form button { border: 0; cursor: pointer; }
+.nb-demo-note { background: #FFF1D6; color: #5A3D00; padding: .6rem .9rem; border-radius: 10px; font-size: .9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+	.nb-card { transition: none; }
+	.nb-card:hover { transform: none; }
+}

@@ -1,0 +1,5 @@
+# Playground pornește WordPress din blueprint.json; în repo stă doar codul nostru (tema, pluginul)
+/wordpress/
+node_modules/
+.env
+*.zip

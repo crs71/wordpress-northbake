@@ -1,0 +1,11 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "login": true,
+  "steps": [
+    { "step": "setSiteOptions", "options": { "blogname": "Northbake Bakery", "blogdescription": "Concept project by Cristian Costea — not a real business", "permalink_structure": "/%postname%/" } },
+    { "step": "activateTheme", "themeFolderName": "northbake" },
+    { "step": "runPHP", "code": "<?php require '/wordpress/nb-setup/content.php';" }
+  ]
+}
