@@ -37,9 +37,23 @@ function northbake_assets() {
 	// ca fișierul nostru să vină DUPĂ stilurile WooCommerce, ca să le poată suprascrie.
 	if ( class_exists( 'WooCommerce' ) ) {
 		wp_enqueue_style( 'northbake-shop', get_theme_file_uri( 'assets/css/shop.css' ), array( 'northbake-extra' ), $theme->get( 'Version' ) );
+		// Scriptul se încarcă „defer”, în subsol: nu blochează afișarea paginii.
+		wp_enqueue_script( 'northbake-mini-cart-a11y', get_theme_file_uri( 'assets/js/mini-cart-a11y.js' ), array(), $theme->get( 'Version' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 }
 add_action( 'wp_enqueue_scripts', 'northbake_assets' );
+
+/**
+ * Imagini mai ușoare: când cineva urcă un PNG sau un JPEG, WordPress salvează variantele
+ * micșorate (thumbnail, medium, large…) în format WebP, de obicei cu 25–50% mai mici.
+ * Originalul rămâne neschimbat. Filtrul primește lista „format sursă → format salvat”.
+ */
+function northbake_webp_sizes( $formats ) {
+	$formats['image/png']  = 'image/webp';
+	$formats['image/jpeg'] = 'image/webp';
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'northbake_webp_sizes' );
 
 /**
  * WooCommerce adaugă singur în header o iconiță „Contul meu” („hooked block”).

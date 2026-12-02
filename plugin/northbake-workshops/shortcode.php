@@ -30,8 +30,11 @@ add_action( 'wp_enqueue_scripts', 'nbw_register_assets' );
  */
 function nbw_shortcode( $atts ) {
 	// shortcode_atts completează ce lipsește cu valorile implicite și ignoră atributele necunoscute.
-	$atts  = shortcode_atts( array( 'limit' => 3 ), $atts, 'northbake_workshops' );
-	$limit = min( 12, max( 1, (int) $atts['limit'] ) );
+	// heading = nivelul titlului fiecărui card: 3 sub o secțiune cu H2 (prima pagină),
+	// 2 direct sub titlul paginii (/workshops/), ca titlurile să nu sară niveluri.
+	$atts    = shortcode_atts( array( 'limit' => 3, 'heading' => 3 ), $atts, 'northbake_workshops' );
+	$limit   = min( 12, max( 1, (int) $atts['limit'] ) );
+	$heading = 'h' . min( 4, max( 2, (int) $atts['heading'] ) );
 
 	wp_enqueue_style( 'nbw-workshops' );
 
@@ -85,7 +88,7 @@ function nbw_shortcode( $atts ) {
 		// Tot ce vine din baza de date trece prin esc_html / esc_url înainte să ajungă în pagină.
 		$html .= '<li class="nbw-card">';
 		$html .= '<p class="nbw-when">' . esc_html( nbw_format_date( get_post_meta( $id, 'nb_date', true ) ) ) . '</p>';
-		$html .= '<h3 class="nbw-title"><a href="' . esc_url( get_permalink() ) . '">' . esc_html( get_the_title() ) . '</a></h3>';
+		$html .= '<' . $heading . ' class="nbw-title"><a href="' . esc_url( get_permalink() ) . '">' . esc_html( get_the_title() ) . '</a></' . $heading . '>';
 		$html .= '<p class="nbw-meta">' . esc_html( $level ) . ' · ' . esc_html( rtrim( rtrim( number_format( $hours, 1 ), '0' ), '.' ) ) . ' h · €' . esc_html( rtrim( rtrim( number_format( $price, 2 ), '0' ), '.' ) ) . '</p>';
 		$html .= '<p class="nbw-foot">' . $badge . '<a class="nbw-more" href="' . esc_url( get_permalink() ) . '">' . esc_html__( 'Details', 'northbake-workshops' ) . ' <span aria-hidden="true">→</span></a></p>';
 		$html .= '</li>';

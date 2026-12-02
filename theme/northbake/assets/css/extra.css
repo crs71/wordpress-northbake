@@ -30,6 +30,8 @@ footer.has-fjord-background-color a:hover { color: var(--wp--preset--color--crus
 
 /* eticheta mică deasupra titlurilor */
 .nb-eyebrow { letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+/* pe fundalul albastru, portocaliul „crust” are contrast prea mic (4,07:1); o nuanță mai deschisă trece de 4,5:1 */
+.has-fjord-background-color .nb-eyebrow.has-crust-color { color: #E0AC74 !important; }
 
 /* prețurile din meniu: numele la stânga, prețul la dreapta, cu linie punctată între ele */
 .nb-menu-row { display: flex; align-items: baseline; gap: .75rem; }

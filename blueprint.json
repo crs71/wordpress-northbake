@@ -8,6 +8,7 @@
     { "step": "activateTheme", "themeFolderName": "northbake" },
     { "step": "activatePlugin", "pluginPath": "northbake-workshops/northbake-workshops.php" },
     { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "wordpress-seo" }, "options": { "activate": true } },
     { "step": "runPHP", "code": "<?php require '/wordpress/nb-setup/content.php';" }
   ]
 }

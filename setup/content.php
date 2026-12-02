@@ -108,12 +108,12 @@ nb_post(
 	'visit',
 	'Visit us',
 	'<!-- wp:columns --><div class="wp-block-columns"><!-- wp:column --><div class="wp-block-column">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Hours</h3><!-- /wp:heading -->
+<!-- wp:heading {"fontSize":"large"} --><h2 class="wp-block-heading has-large-font-size">Hours</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>Tue – Fri 7:00 – 18:00<br>Sat – Sun 8:00 – 15:00<br>Monday closed</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Address</h3><!-- /wp:heading -->
+<!-- wp:heading {"fontSize":"large"} --><h2 class="wp-block-heading has-large-font-size">Address</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>12 Example Lane, Old Town<br><em>Sample address for a concept project</em></p><!-- /wp:paragraph -->
 </div><!-- /wp:column --><!-- wp:column --><div class="wp-block-column">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Ask about a workshop or a large order</h3><!-- /wp:heading -->
+<!-- wp:heading {"fontSize":"large"} --><h2 class="wp-block-heading has-large-font-size">Ask about a workshop or a large order</h2><!-- /wp:heading -->
 <!-- wp:html --><form class="nb-form" action="#" onsubmit="return false"><p class="nb-demo-note">Demo form — submissions are disabled and nothing is sent.</p><label for="nb-name">Name</label><input id="nb-name" name="name" autocomplete="name"><label for="nb-email">Email</label><input id="nb-email" name="email" type="email" autocomplete="email"><label for="nb-msg">Message</label><textarea id="nb-msg" name="message" rows="4"></textarea><button class="wp-element-button" type="submit">Send (demo)</button></form><!-- /wp:html -->
 </div><!-- /wp:column --></div><!-- /wp:columns -->'
 );
@@ -160,7 +160,7 @@ if ( post_type_exists( 'nb_workshop' ) ) {
 			$w[0],
 			$w[1],
 			// Descrierea scurtă ($w[8]) e rezumatul (post_excerpt); șablonul o afișează sub titlu.
-			'<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">What is included</h3><!-- /wp:heading -->
+			'<!-- wp:heading {"fontSize":"large"} --><h2 class="wp-block-heading has-large-font-size">What is included</h2><!-- /wp:heading -->
 <!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>All ingredients, aprons and recipes to take home</li><!-- /wp:list-item --><!-- wp:list-item --><li>Coffee and a warm bun during the break</li><!-- /wp:list-item --><!-- wp:list-item --><li>A box of what you baked</li><!-- /wp:list-item --></ul><!-- /wp:list -->',
 			array( 'post_excerpt' => $w[8] )
 		);
@@ -176,6 +176,9 @@ if ( post_type_exists( 'nb_workshop' ) ) {
 
 /* ---------- magazinul WooCommerce (setări, categorii, produse) ---------- */
 require __DIR__ . '/shop.php';
+
+/* ---------- SEO: favicon, Open Graph, descrieri (Yoast) ---------- */
+require __DIR__ . '/seo.php';
 
 /* ---------- setările de citire: prima pagină statică, Journal pentru articole ---------- */
 update_option( 'show_on_front', 'page' );
