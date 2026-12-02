@@ -5,6 +5,13 @@
 .admin-bar .nb-header { top: 32px; }
 @media (max-width: 782px) { .admin-bar .nb-header { top: 46px; } }
 
+/* pe telefon: numele brutăriei pe un singur rând; butonul „Order ahead” lasă loc coșului și meniului,
+   care duc în același loc */
+.nb-header .wp-block-site-title { white-space: nowrap; }
+@media (max-width: 480px) {
+	.nb-header .wp-block-buttons { display: none; }
+}
+
 /* bandeau „concept” deasupra headerului */
 .nb-concept { margin: 0; text-align: center; }
 

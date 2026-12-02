@@ -1,0 +1,88 @@
+/* Northbake — magazinul WooCommerce în stilul temei. Se încarcă doar când WooCommerce e activ. */
+
+/* ---------- cardurile de produs (pagina Menu și categoriile) ---------- */
+.wc-block-product-template .wc-block-product {
+	background: var(--wp--preset--color--white);
+	border-radius: var(--wp--custom--radius);
+	box-shadow: var(--wp--custom--shadow);
+	overflow: hidden;
+	padding-bottom: var(--wp--preset--spacing--40);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+.wc-block-product-template .wc-block-product:hover { transform: translateY(-4px); box-shadow: 0 22px 44px rgba(28, 34, 40, .14); }
+.wc-block-product-template .wc-block-components-product-image { margin-bottom: var(--wp--preset--spacing--30); }
+.wc-block-product-template .wc-block-components-product-image img { border-radius: 0; }
+.wc-block-product .wp-block-post-title { font-size: 1.35rem !important; padding: 0 var(--wp--preset--spacing--40); }
+.wc-block-product .wp-block-post-title a { color: var(--wp--preset--color--fjord); text-decoration: none; }
+.wc-block-product .wc-block-components-product-price {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 1.3rem !important;
+	color: var(--wp--preset--color--lingon);
+}
+.wc-block-components-product-price del { color: var(--wp--preset--color--rye); opacity: .7; font-size: .85em; }
+.wc-block-components-product-price ins { text-decoration: none; }
+
+/* eticheta „Sale” */
+.wc-block-components-product-sale-badge {
+	background: var(--wp--preset--color--lingon) !important;
+	color: var(--wp--preset--color--white) !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	padding: .3rem .8rem !important;
+	font-weight: 700;
+	text-transform: none !important;
+	letter-spacing: .02em;
+}
+
+/* ---------- pagina unui produs ---------- */
+.woocommerce-product-gallery__image img,
+.woocommerce-product-gallery .flex-viewport { border-radius: var(--wp--custom--radius); }
+.wp-block-woocommerce-product-price .wc-block-components-product-price,
+.wp-block-woocommerce-product-price .woocommerce-Price-amount {
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 2rem;
+	color: var(--wp--preset--color--lingon);
+}
+.quantity input.qty {
+	border: 1.5px solid #B9A88E;
+	border-radius: 999px;
+	padding: .7rem .4rem;
+	width: 4.5rem;
+	text-align: center;
+	font: inherit;
+	background: var(--wp--preset--color--white);
+}
+.quantity input.qty:focus { outline: 3px solid var(--wp--preset--color--fjord); outline-offset: 2px; }
+
+/* ---------- banda „Demo shop” ---------- */
+/* WooCommerce o colorează implicit în mov; aici primește culorile brutăriei. */
+.woocommerce-store-notice, p.demo_store {
+	background: var(--wp--preset--color--rye) !important;
+	color: var(--wp--preset--color--cream) !important;
+	font-size: .9rem;
+	padding: .7rem 1rem !important;
+	box-sizing: border-box; /* altfel lățimea 100% + padding iese din ecran */
+}
+.woocommerce-store-notice a { color: var(--wp--preset--color--cream) !important; font-weight: 700; }
+
+/* ---------- câmpuri, sortare, coș ---------- */
+.woocommerce-ordering select,
+.wc-block-components-text-input input,
+.wc-block-components-textarea {
+	border-radius: 12px !important;
+	border: 1.5px solid #B9A88E !important;
+	background: var(--wp--preset--color--white) !important;
+}
+.woocommerce-ordering select { padding: .45rem .8rem; font: inherit; }
+.wc-block-cart, .wc-block-checkout { font-size: 1rem; }
+.wc-block-components-totals-item__value, .wc-block-components-product-price__value { font-weight: 700; }
+.wc-block-components-button:not(.is-link) { border-radius: 999px !important; }
+
+/* mini-coșul din header: aceeași culoare ca linkurile din meniu */
+.nb-header .wc-block-mini-cart__button { color: var(--wp--preset--color--ink); }
+.wc-block-mini-cart__badge { background: var(--wp--preset--color--lingon) !important; color: #fff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+	.wc-block-product-template .wc-block-product { transition: none; }
+	.wc-block-product-template .wc-block-product:hover { transform: none; }
+}

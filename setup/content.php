@@ -23,8 +23,15 @@ foreach ( array( 'hello-world', 'sample-page', 'privacy-policy' ) as $slug ) {
 	}
 }
 
-/** Adaugă o imagine din setup/media în biblioteca media și întoarce ID-ul ei. */
+/**
+ * Adaugă o imagine din setup/media în biblioteca media și întoarce ID-ul ei.
+ * O imagine folosită de mai multe ori (de ex. și la un articol, și la un produs) e importată o singură dată.
+ */
 function nb_media( $file, $title ) {
+	static $done = array();
+	if ( isset( $done[ $file ] ) ) {
+		return $done[ $file ];
+	}
 	$src     = __DIR__ . '/media/' . $file;
 	$uploads = wp_upload_dir();
 	$dest    = trailingslashit( $uploads['path'] ) . $file;
@@ -39,6 +46,7 @@ function nb_media( $file, $title ) {
 	);
 	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $dest ) );
 	update_post_meta( $id, '_wp_attachment_image_alt', $title );
+	$done[ $file ] = $id;
 	return $id;
 }
 
@@ -71,13 +79,18 @@ nb_post(
 <!-- wp:paragraph {"textColor":"moss","fontSize":"small"} --><p class="has-moss-color has-text-color has-small-font-size">Northbake, its people and its story are invented for this concept project by Cristian Costea.</p><!-- /wp:paragraph -->'
 );
 
-/* Meniul: rânduri „produs ····· preț”. În etapa 4 lista vine din WooCommerce. */
+/*
+ * Meniul: cu WooCommerce, pagina /menu/ e chiar magazinul (vezi shop.php).
+ * Pagina statică de mai jos, cu rânduri „produs ····· preț”, rămâne doar ca rezervă,
+ * dacă WooCommerce n-a putut fi instalat (de ex. pornire fără internet).
+ */
+if ( ! class_exists( 'WooCommerce' ) ) :
 $menu = array(
 	'Buns & pastries' => array( array( 'Cinnamon bun', '€3.20' ), array( 'Cardamom knot', '€3.40' ), array( 'Blueberry custard bun', '€3.80' ), array( 'Almond croissant', '€3.60' ) ),
 	'Bread'           => array( array( 'Rye sourdough, 800 g', '€6.90' ), array( 'Seeded spelt, 700 g', '€6.40' ), array( 'Crispbread, 10 pieces', '€4.50' ) ),
 	'Coffee & more'   => array( array( 'Filter coffee', '€2.80' ), array( 'Flat white', '€3.60' ), array( 'Lingonberry lemonade', '€3.20' ) ),
 );
-$menu_html = '<!-- wp:paragraph {"fontSize":"large"} --><p class="has-large-font-size">Everything is baked here in the morning. Online ordering for pickup arrives with the WooCommerce shop (stage 4).</p><!-- /wp:paragraph -->';
+$menu_html = '<!-- wp:paragraph {"fontSize":"large"} --><p class="has-large-font-size">Everything is baked here in the morning.</p><!-- /wp:paragraph -->';
 foreach ( $menu as $section => $rows ) {
 	$menu_html .= '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( $section ) . '</h2><!-- /wp:heading -->';
 	foreach ( $rows as $r ) {
@@ -86,6 +99,7 @@ foreach ( $menu as $section => $rows ) {
 }
 $menu_html .= '<!-- wp:paragraph {"textColor":"moss","fontSize":"small"} --><p class="has-moss-color has-text-color has-small-font-size">Sample menu and prices for a concept project.</p><!-- /wp:paragraph -->';
 nb_post( 'page', 'menu', 'Menu', $menu_html );
+endif;
 
 $journal = nb_post( 'page', 'journal', 'Journal', '' );
 
@@ -159,6 +173,9 @@ if ( post_type_exists( 'nb_workshop' ) ) {
 		set_post_thumbnail( $id, $workshop );
 	}
 }
+
+/* ---------- magazinul WooCommerce (setări, categorii, produse) ---------- */
+require __DIR__ . '/shop.php';
 
 /* ---------- setările de citire: prima pagină statică, Journal pentru articole ---------- */
 update_option( 'show_on_front', 'page' );

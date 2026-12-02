@@ -32,8 +32,23 @@ add_action( 'after_setup_theme', 'northbake_setup' );
 function northbake_assets() {
 	$theme = wp_get_theme();
 	wp_enqueue_style( 'northbake-extra', get_theme_file_uri( 'assets/css/extra.css' ), array(), $theme->get( 'Version' ) );
+
+	// Stilul magazinului doar dacă WooCommerce e activ. Ultimul parametru („dependențe”) cere
+	// ca fișierul nostru să vină DUPĂ stilurile WooCommerce, ca să le poată suprascrie.
+	if ( class_exists( 'WooCommerce' ) ) {
+		wp_enqueue_style( 'northbake-shop', get_theme_file_uri( 'assets/css/shop.css' ), array( 'northbake-extra' ), $theme->get( 'Version' ) );
+	}
 }
 add_action( 'wp_enqueue_scripts', 'northbake_assets' );
+
+/**
+ * WooCommerce adaugă singur în header o iconiță „Contul meu” („hooked block”).
+ * Comenzile brutăriei se fac fără cont, deci o scoatem; coșul îl punem noi în parts/header.html.
+ */
+function northbake_hooked_blocks( $hooked_blocks ) {
+	return array_values( array_diff( $hooked_blocks, array( 'woocommerce/customer-account' ) ) );
+}
+add_filter( 'hooked_block_types', 'northbake_hooked_blocks' );
 
 /**
  * O categorie proprie de pattern-uri, ca secțiunile Northbake să apară grupate în editor.
