@@ -6,6 +6,7 @@
   "steps": [
     { "step": "setSiteOptions", "options": { "blogname": "Northbake Bakery", "blogdescription": "Concept project by Cristian Costea — not a real business", "permalink_structure": "/%postname%/" } },
     { "step": "activateTheme", "themeFolderName": "northbake" },
+    { "step": "activatePlugin", "pluginPath": "northbake-workshops/northbake-workshops.php" },
     { "step": "runPHP", "code": "<?php require '/wordpress/nb-setup/content.php';" }
   ]
 }

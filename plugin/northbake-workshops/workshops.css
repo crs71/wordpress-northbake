@@ -1,0 +1,22 @@
+/* Cardurile atelierelor afișate de [northbake_workshops]. Culorile vin din paleta temei (theme.json),
+   cu valori de rezervă dacă pluginul rulează cu altă temă. */
+.nbw-list { list-style: none; padding: 0; margin: 1.25rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.nbw-card {
+	display: flex; flex-direction: column; gap: .35rem; padding: 1.25rem 1.35rem;
+	border-radius: 18px; background: var(--wp--preset--color--cream, #F8F3EA); color: var(--wp--preset--color--ink, #1C2228);
+	box-shadow: 0 14px 34px rgba(0, 0, 0, .14); transition: transform .25s ease;
+}
+.nbw-card:hover { transform: translateY(-3px); }
+.nbw-when { margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--wp--preset--color--lingon, #B23A33); }
+.nbw-title { margin: 0; font-size: 1.3rem; line-height: 1.2; }
+.nbw-list .nbw-card .nbw-title a { color: var(--wp--preset--color--fjord, #24394C); text-decoration: none; }
+.nbw-title a:hover { text-decoration: underline; }
+.nbw-meta { margin: 0; color: var(--wp--preset--color--rye, #5A3E2B); }
+.nbw-foot { margin: .5rem 0 0; display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.nbw-badge { font-size: .8rem; font-weight: 700; padding: .25rem .65rem; border-radius: 999px; background: #E4E9DD; color: #3E4A31; }
+.nbw-badge.is-low { background: #FFE6CC; color: #6B3A00; }
+.nbw-badge.is-full { background: #EADCDC; color: #6E1F1A; }
+.nbw-list .nbw-card a.nbw-more { font-weight: 700; color: var(--wp--preset--color--lingon, #B23A33); text-decoration: none; }
+.nbw-more:hover { text-decoration: underline; }
+.nbw-empty { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .nbw-card { transition: none; } .nbw-card:hover { transform: none; } }

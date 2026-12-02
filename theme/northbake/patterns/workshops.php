@@ -22,18 +22,9 @@ $img = esc_url( get_theme_file_uri( 'assets/img/workshop.svg' ) );
 <!-- wp:paragraph -->
 <p>Small groups of eight, flour on your sleeves and a box of your own buns to take home. No experience needed, aprons provided.</p>
 <!-- /wp:paragraph -->
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Cardamom buns</strong> · 3 hours · €45</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Rye sourdough from scratch</strong> · 4 hours · €55</li>
-<!-- /wp:list-item --><!-- wp:list-item -->
-<li><strong>Cinnamon roll morning for kids</strong> · 2 hours · €25</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"backgroundColor":"cream","textColor":"fjord"} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-fjord-color has-cream-background-color has-text-color has-background wp-element-button" href="/visit/">Ask about a workshop</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-fjord-color has-cream-background-color has-text-color has-background wp-element-button" href="/workshops/">See all dates</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 </div>
@@ -47,5 +38,12 @@ $img = esc_url( get_theme_file_uri( 'assets/img/workshop.svg' ) );
 <!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
+<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:shortcode -->
+[northbake_workshops limit="3"]
+<!-- /wp:shortcode -->
+</div>
+<!-- /wp:group -->
 </div>
 <!-- /wp:group -->

@@ -27,7 +27,7 @@ $img = esc_url( get_theme_file_uri( 'assets/img/hero.svg' ) );
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/menu/">Order for pickup</a></div>
 <!-- /wp:button -->
 <!-- wp:button {"className":"is-style-outline","style":{"color":{"text":"var:preset|color|fjord"}}} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-text-color wp-element-button" href="/#workshops" style="color:var(--wp--preset--color--fjord)">Book a workshop</a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-text-color wp-element-button" href="/workshops/" style="color:var(--wp--preset--color--fjord)">Book a workshop</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 <!-- wp:paragraph {"textColor":"rye","fontSize":"small"} -->

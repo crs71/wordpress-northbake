@@ -15,14 +15,16 @@ npm run wp          # http://127.0.0.1:9400 — logged in as admin
 `blueprint.json` builds the site at every start: site options, the active theme and, later, pages, WooCommerce and demo content. The repo holds only our own code:
 
 ```
-theme/northbake/    the block theme (mounted into wp-content/themes/northbake)
-blueprint.json      how the site is assembled
+theme/northbake/               the block theme (mounted into wp-content/themes/northbake)
+plugin/northbake-workshops/    the Workshops plugin: custom post type, meta box, shortcode, block bindings
+setup/content.php              demo pages, posts and workshops, created at every start
+blueprint.json                 how the site is assembled
 ```
 
 ## Status
 
 - [x] Stage 1: local WordPress, base block theme, active theme
 - [x] Stage 2: design in `theme.json` (palette, self-hosted DM Serif Display + DM Sans, spacing, buttons), six home page patterns, header/footer, page/single/journal/404 templates, demo pages and posts from `setup/content.php`
-- [ ] Stage 3: “Workshops” custom post type + a shortcode or block
+- [x] Stage 3: plugin `northbake-workshops` — `nb_workshop` custom post type (archive at `/workshops/`), six fields registered with `register_post_meta` and exposed in the REST API, an admin meta box with nonce + sanitising, sortable admin columns (date, seats left), the `[northbake_workshops limit="3"]` shortcode (upcoming dates only, seat badges) and a `northbake/workshop` Block Bindings source that fills the single workshop template
 - [ ] Stage 4: WooCommerce with 6 products and a test checkout
 - [ ] Stage 5: speed, SEO, demo video or live demo, case study

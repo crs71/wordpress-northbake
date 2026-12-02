@@ -127,6 +127,39 @@ foreach ( $posts as $p ) {
 	set_post_thumbnail( $id, $img );
 }
 
+/* ---------- atelierele (tipul nb_workshop din pluginul Northbake Workshops) ---------- */
+// Datele se calculează față de ziua de azi, ca lista să arate mereu ateliere „viitoare”.
+// Al cincilea e în trecut: shortcode-ul trebuie să-l ascundă.
+if ( post_type_exists( 'nb_workshop' ) ) {
+	$sat       = strtotime( 'next saturday 10:00' );
+	$workshop  = nb_media( 'workshop.png', 'A workshop table with dough, a rolling pin and flour' );
+	$workshops = array(
+		array( 'cardamom-buns', 'Cardamom buns from scratch', 0, 3, 45, 8, 6, 'Beginner', 'Grind the cardamom, laminate the dough, twist the knots and take a box of twelve home.' ),
+		array( 'rye-sourdough', 'Rye sourdough, start to loaf', 1, 4, 55, 8, 8, 'All levels', 'Feed a starter, mix a rye dough and learn why it needs acidity instead of kneading. You leave with a jar of our starter.' ),
+		array( 'kids-cinnamon-rolls', 'Cinnamon roll morning for kids', 2, 2, 25, 10, 3, 'Kids', 'Ages 7–12. Rolling, sprinkling and a lot of flour. Parents can stay for coffee.' ),
+		array( 'nordic-christmas', 'Nordic Christmas baking', 3, 3.5, 50, 8, 2, 'All levels', 'Saffron buns, pepparkakor and a small gingerbread house. Seasonal, and it fills up fast.' ),
+		array( 'crispbread-past', 'Crispbread and seeds', -2, 2, 35, 8, 5, 'Beginner', 'Thin, seedy and endlessly snackable. This date has passed, so it should not appear in the list.' ),
+	);
+	foreach ( $workshops as $w ) {
+		$id = nb_post(
+			'nb_workshop',
+			$w[0],
+			$w[1],
+			// Descrierea scurtă ($w[8]) e rezumatul (post_excerpt); șablonul o afișează sub titlu.
+			'<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">What is included</h3><!-- /wp:heading -->
+<!-- wp:list --><ul class="wp-block-list"><!-- wp:list-item --><li>All ingredients, aprons and recipes to take home</li><!-- /wp:list-item --><!-- wp:list-item --><li>Coffee and a warm bun during the break</li><!-- /wp:list-item --><!-- wp:list-item --><li>A box of what you baked</li><!-- /wp:list-item --></ul><!-- /wp:list -->',
+			array( 'post_excerpt' => $w[8] )
+		);
+		update_post_meta( $id, 'nb_date', gmdate( 'Y-m-d H:i', $sat + $w[2] * WEEK_IN_SECONDS ) );
+		update_post_meta( $id, 'nb_duration', $w[3] );
+		update_post_meta( $id, 'nb_price', $w[4] );
+		update_post_meta( $id, 'nb_seats', $w[5] );
+		update_post_meta( $id, 'nb_booked', $w[6] );
+		update_post_meta( $id, 'nb_level', $w[7] );
+		set_post_thumbnail( $id, $workshop );
+	}
+}
+
 /* ---------- setările de citire: prima pagină statică, Journal pentru articole ---------- */
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home );
