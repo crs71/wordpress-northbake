@@ -14,12 +14,12 @@
     { "step": "setSiteOptions", "options": { "blogname": "Northbake Bakery", "blogdescription": "Concept project by Cristian Costea — not a real business", "permalink_structure": "/%postname%/" } },
     {
       "step": "installTheme",
-      "themeData": { "resource": "git:directory", "url": "https://github.com/crs71/wordpress-northbake", "ref": "main", "refType": "branch", "path": "theme/northbake" },
+      "themeData": { "resource": "git:directory", "url": "https://github.com/crs71/wordpress-northbake", "ref": "v1.0", "refType": "tag", "path": "theme/northbake" },
       "options": { "activate": true, "targetFolderName": "northbake" }
     },
     {
       "step": "installPlugin",
-      "pluginData": { "resource": "git:directory", "url": "https://github.com/crs71/wordpress-northbake", "ref": "main", "refType": "branch", "path": "plugin/northbake-workshops" },
+      "pluginData": { "resource": "git:directory", "url": "https://github.com/crs71/wordpress-northbake", "ref": "v1.0", "refType": "tag", "path": "plugin/northbake-workshops" },
       "options": { "activate": true, "targetFolderName": "northbake-workshops" }
     },
     { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
@@ -27,7 +27,7 @@
     {
       "step": "writeFiles",
       "writeToPath": "/wordpress/nb-setup",
-      "filesTree": { "resource": "git:directory", "url": "https://github.com/crs71/wordpress-northbake", "ref": "main", "refType": "branch", "path": "setup" }
+      "filesTree": { "resource": "git:directory", "url": "https://github.com/crs71/wordpress-northbake", "ref": "v1.0", "refType": "tag", "path": "setup" }
     },
     { "step": "runPHP", "code": "<?php require '/wordpress/nb-setup/content.php';" }
   ]

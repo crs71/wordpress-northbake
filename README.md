@@ -8,9 +8,11 @@ A concept WordPress site for an invented bakery: a custom **block theme** (Full 
 
 ## Live demo
 
-**[Open the live demo in WordPress Playground →](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/crs71/wordpress-northbake/main/blueprint-web.json)**
+**[Open the live demo in WordPress Playground →](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/crs71/wordpress-northbake/v1.0/blueprint-web.json)**
 
 WordPress runs inside your browser (PHP compiled to WebAssembly), so there is no server and nothing to install. The first start takes about half a minute: `blueprint-web.json` installs the theme and the plugin straight from this repo, adds WooCommerce and Yoast SEO from wordpress.org, then creates the demo content. You are logged in as admin, so you can open the dashboard, edit a workshop or place a demo order (nothing is charged). Every visit starts from a fresh copy.
+
+The demo is pinned to the `v1.0` tag: both the blueprint and the theme, plugin and setup files it fetches come from that tag, so later commits to `main` do not change what visitors see. A new release means a new tag and a new link.
 
 ## Run locally
 
