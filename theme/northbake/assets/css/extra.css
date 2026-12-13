@@ -1,9 +1,14 @@
 /* Northbake — detaliile care nu încap în theme.json. */
 
-/* headerul rămâne sus la scroll, cu fundal ușor transparent */
-.nb-header { position: sticky; top: 0; z-index: 50; background: rgba(248, 243, 234, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--wp--preset--color--oat); }
-.admin-bar .nb-header { top: 32px; }
-@media (max-width: 782px) { .admin-bar .nb-header { top: 46px; } }
+/* headerul rămâne sus la scroll, cu fundal ușor transparent. Lipicios e învelișul pus de WordPress
+   în jurul părții de șablon: un element sticky rămâne doar în interiorul părintelui său, iar
+   părintele lui .nb-header are exact înălțimea lui, așa că .nb-header singur n-ar rămâne sus. */
+.wp-block-template-part:has(> .nb-header) { position: sticky; top: 0; z-index: 50; }
+.nb-header { background: rgba(248, 243, 234, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--wp--preset--color--oat); }
+.admin-bar .wp-block-template-part:has(> .nb-header) { top: 32px; }
+@media (max-width: 782px) { .admin-bar .wp-block-template-part:has(> .nb-header) { top: 46px; } }
+/* sub 600px bara de administrare nu mai stă fixă, așa că headerul se lipește de marginea de sus */
+@media (max-width: 600px) { .admin-bar .wp-block-template-part:has(> .nb-header) { top: 0; } }
 
 /* pe telefon: numele brutăriei pe un singur rând; butonul „Order ahead” lasă loc coșului și meniului,
    care duc în același loc */
@@ -23,8 +28,8 @@
 .wp-block-group.nb-card { padding-top: 0; }
 
 /* în footerul albastru, linkurile sunt crem (roșul de pe fundal deschis n-ar avea contrast aici) */
-footer.has-fjord-background-color a { color: var(--wp--preset--color--cream); }
-footer.has-fjord-background-color a:hover { color: var(--wp--preset--color--crust); }
+.nb-footer a { color: var(--wp--preset--color--cream); }
+.nb-footer a:hover { color: var(--wp--preset--color--crust); }
 .nb-art { border-radius: var(--wp--custom--radius); overflow: hidden; }
 .nb-art img { display: block; width: 100%; height: auto; }
 
